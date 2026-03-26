@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рандомайзер</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; background: #f0f2f5; padding-top: 50px; }
+        .box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 320px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        #res { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 8px; font-weight: bold; min-height: 20px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Рандомайзер</h2>
+        От: <input type="number" id="min_v" value="1">
+        До: <input type="number" id="max_v" value="2">
+        Количество: <input type="number" id="cnt_v" value="1">
+        <button onclick="generate()">Сгенерировать</button>
+        <div id="res">Здесь будет ответ</div>
+    </div>
+
+    <script>
+        function generate() {
+            let min = parseInt(document.getElementById('min_v').value);
+            let max = parseInt(document.getElementById('max_v').value);
+            let cnt = parseInt(document.getElementById('cnt_v').value);
+            let results = [];
+
+            if (min > max) {
+                document.getElementById('res').innerText = "Ошибка: От > До";
+                return;
+            }
+
+            for (let i = 0; i < cnt; i++) {
+                results.push(Math.floor(Math.random() * (max - min + 1)) + min);
+            }
+            document.getElementById('res').innerText = "Результат: " + results.join(", ");
+        }
+    </script>
+</body>
+</html>
